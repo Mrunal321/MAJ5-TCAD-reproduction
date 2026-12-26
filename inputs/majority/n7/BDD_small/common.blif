@@ -1,0 +1,45 @@
+# Benchmark "testa_7" written by ABC on Sun Dec  6 17:30:43 2026
+.model testa_7
+.inputs x[0] x[1] x[2] x[3] x[4] x[5] x[6]
+.outputs maj
+.names x[5] x[6] new_n9
+11 1
+.names x[4] new_n9 new_n10
+11 1
+.names x[5] x[6] new_n11
+00 1
+.names x[4] new_n11 new_n12
+01 1
+.names x[0] x[2] new_n13
+00 1
+.names x[0] x[2] new_n14
+11 1
+.names x[3] new_n14 new_n15
+00 1
+.names new_n13 new_n15 new_n16
+00 1
+.names new_n12 new_n16 new_n17
+01 1
+.names new_n10 new_n17 new_n18
+00 1
+.names x[3] new_n14 new_n19
+11 1
+.names x[3] new_n13 new_n20
+01 1
+.names x[4] new_n11 new_n21
+10 1
+.names new_n9 new_n21 new_n22
+00 1
+.names new_n20 new_n22 new_n23
+00 1
+.names new_n19 new_n23 new_n24
+00 1
+.names new_n18 new_n24 new_n25
+00 1
+.names new_n18 new_n24 new_n26
+11 1
+.names x[1] new_n26 new_n27
+10 1
+.names new_n25 new_n27 maj
+00 0
+.end

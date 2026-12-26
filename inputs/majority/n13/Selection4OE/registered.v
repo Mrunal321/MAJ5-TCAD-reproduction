@@ -1,0 +1,54 @@
+module construction_13(input [12:0] x, output maj);
+wire zero=1'b0; wire one=1'b1;
+wire g0; assign g0 = (x[0]) | (x[1]);
+wire g1; assign g1 = (x[0] & x[1]);
+wire g2; assign g2 = (x[2]) | (x[3]);
+wire g3; assign g3 = (x[2] & x[3]);
+wire g4; assign g4 = (x[4]) | (x[5]);
+wire g5; assign g5 = (x[4] & x[5]);
+wire g6; assign g6 = (g0) | (g2) | (g4) | (x[6]);
+wire g7; assign g7 = (g0 & g2) | (g0 & g4) | (g0 & x[6]) | (g2 & g4) | (g2 & x[6]) | (g4 & x[6]);
+wire g8; assign g8 = (g0 & g2 & g4) | (g0 & g2 & x[6]) | (g0 & g4 & x[6]) | (g2 & g4 & x[6]);
+wire g9; assign g9 = (g0 & g2 & g4 & x[6]);
+wire g10; assign g10 = (g1) | (g3) | (g5);
+wire g11; assign g11 = (g1 & g3) | (g1 & g5) | (g3 & g5);
+wire g12; assign g12 = (g1 & g3 & g5);
+wire g13; assign g13 = (g10) | (g7);
+wire g14; assign g14 = (g8) | (g7 & g10);
+wire g15; assign g15 = (g9) | (g11) | (g8 & g10);
+wire g16; assign g16 = (g9 & g10) | (g8 & g11);
+wire g17; assign g17 = (g12) | (g9 & g11);
+wire g18; assign g18 = (g9 & g12);
+wire g19; assign g19 = (x[7]) | (x[8]);
+wire g20; assign g20 = (x[7] & x[8]);
+wire g21; assign g21 = (x[9]) | (x[10]);
+wire g22; assign g22 = (x[9] & x[10]);
+wire g23; assign g23 = (x[11]) | (x[12]);
+wire g24; assign g24 = (x[11] & x[12]);
+wire g25; assign g25 = (g6) | (g19);
+wire g26; assign g26 = (g13) | (g20) | (g6 & g19);
+wire g27; assign g27 = (g14) | (g13 & g19) | (g6 & g20);
+wire g28; assign g28 = (g15) | (g14 & g19) | (g13 & g20);
+wire g29; assign g29 = (g16) | (g15 & g19) | (g14 & g20);
+wire g30; assign g30 = (g17) | (g16 & g19) | (g15 & g20);
+wire g31; assign g31 = (g18) | (g17 & g19) | (g16 & g20);
+wire g32; assign g32 = (g21) | (g23);
+wire g33; assign g33 = (g22) | (g24) | (g21 & g23);
+wire g34; assign g34 = (g22 & g23) | (g21 & g24);
+wire g35; assign g35 = (g22 & g24);
+wire g36; assign g36 = (g25) | (g32);
+wire g37; assign g37 = (g26) | (g33) | (g25 & g32);
+wire g38; assign g38 = (g27) | (g34) | (g26 & g32) | (g25 & g33);
+wire g39; assign g39 = (g28) | (g35) | (g27 & g32) | (g26 & g33) | (g25 & g34);
+wire g40; assign g40 = (g29) | (g28 & g32) | (g27 & g33) | (g26 & g34) | (g25 & g35);
+wire g41; assign g41 = (g30) | (g29 & g32) | (g28 & g33) | (g27 & g34) | (g26 & g35);
+wire g42; assign g42 = (g31) | (g30 & g32) | (g29 & g33) | (g28 & g34) | (g27 & g35);
+assign maj=g42;
+endmodule
+
+module reg_top(input wire clk, input wire [12:0] x, output reg maj);
+reg [12:0] input_q;
+wire decision;
+construction_13 core(.x(input_q),.maj(decision));
+always @(posedge clk) begin input_q <= x; maj <= decision; end
+endmodule

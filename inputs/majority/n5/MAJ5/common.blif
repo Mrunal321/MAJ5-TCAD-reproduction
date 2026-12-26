@@ -1,0 +1,31 @@
+# Benchmark "maj5_folded_5" written by ABC on Wed Dec  2 14:55:58 2026
+.model maj5_folded_5
+.inputs x[0] x[1] x[2] x[3] x[4]
+.outputs maj
+.names x[2] x[4] new_n7
+11 1
+.names x[0] x[1] new_n8
+00 1
+.names new_n7 new_n8 new_n9
+10 1
+.names x[3] new_n9 new_n10
+00 1
+.names x[0] x[1] new_n11
+11 1
+.names new_n7 new_n8 new_n12
+01 1
+.names x[2] x[4] new_n13
+00 1
+.names new_n12 new_n13 new_n14
+00 1
+.names new_n11 new_n14 new_n15
+01 1
+.names new_n10 new_n15 new_n16
+01 1
+.names x[3] new_n13 new_n17
+01 1
+.names new_n11 new_n17 new_n18
+10 1
+.names new_n16 new_n18 maj
+00 0
+.end

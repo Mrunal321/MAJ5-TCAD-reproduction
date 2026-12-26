@@ -1,0 +1,3 @@
+# Direct Python dependencies for the manuscript and supplementary plot generators.
+matplotlib==3.6.3
+numpy==1.26.4

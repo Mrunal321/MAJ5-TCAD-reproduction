@@ -1,0 +1,49 @@
+# Benchmark "construction_7" written by ABC on Sun Dec  6 19:14:37 2026
+.model construction_7
+.inputs x[0] x[1] x[2] x[3] x[4] x[5] x[6]
+.outputs maj
+.names x[2] x[3] new_n9
+00 1
+.names x[0] x[1] new_n10
+00 1
+.names new_n9 new_n10 new_n11
+00 1
+.names x[4] x[5] new_n12
+00 1
+.names x[6] new_n12 new_n13
+01 1
+.names new_n11 new_n13 new_n14
+10 1
+.names new_n9 new_n10 new_n15
+11 1
+.names x[6] new_n12 new_n16
+10 1
+.names new_n15 new_n16 new_n17
+01 1
+.names new_n14 new_n17 new_n18
+00 1
+.names x[0] x[1] new_n19
+11 1
+.names x[2] x[3] new_n20
+11 1
+.names new_n19 new_n20 new_n21
+00 1
+.names x[4] x[5] new_n22
+11 1
+.names new_n21 new_n22 new_n23
+10 1
+.names new_n18 new_n23 new_n24
+00 1
+.names new_n11 new_n16 new_n25
+11 1
+.names new_n19 new_n20 new_n26
+11 1
+.names new_n22 new_n26 new_n27
+00 1
+.names new_n21 new_n27 new_n28
+00 1
+.names new_n25 new_n28 new_n29
+00 1
+.names new_n24 new_n29 maj
+01 0
+.end

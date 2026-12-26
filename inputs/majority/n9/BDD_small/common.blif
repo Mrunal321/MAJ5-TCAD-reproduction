@@ -1,0 +1,103 @@
+# Benchmark "testa_9" written by ABC on Sun Dec  6 17:30:43 2026
+.model testa_9
+.inputs x[0] x[1] x[2] x[3] x[4] x[5] x[6] x[7] x[8]
+.outputs maj
+.names x[7] x[8] new_n11
+00 1
+.names x[6] new_n11 new_n12
+01 1
+.names x[7] x[8] new_n13
+11 1
+.names x[6] new_n13 new_n14
+10 1
+.names new_n11 new_n14 new_n15
+00 1
+.names x[6] new_n15 new_n16
+11 1
+.names x[2] x[3] new_n17
+11 1
+.names x[2] x[3] new_n18
+00 1
+.names x[5] new_n18 new_n19
+10 1
+.names new_n17 new_n19 new_n20
+00 1
+.names new_n16 new_n20 new_n21
+01 1
+.names new_n12 new_n21 new_n22
+00 1
+.names x[5] new_n17 new_n23
+11 1
+.names x[6] new_n13 new_n24
+00 1
+.names new_n11 new_n24 new_n25
+00 1
+.names x[5] new_n18 new_n26
+01 1
+.names new_n25 new_n26 new_n27
+10 1
+.names new_n23 new_n27 new_n28
+00 1
+.names new_n22 new_n28 new_n29
+10 1
+.names new_n22 new_n28 new_n30
+01 1
+.names x[4] new_n30 new_n31
+10 1
+.names new_n29 new_n31 new_n32
+00 1
+.names x[4] new_n30 new_n33
+00 1
+.names new_n29 new_n33 new_n34
+00 1
+.names x[4] new_n12 new_n35
+10 1
+.names new_n16 new_n35 new_n36
+00 1
+.names x[5] new_n36 new_n37
+10 1
+.names x[4] x[5] new_n38
+11 1
+.names new_n35 new_n38 new_n39
+00 1
+.names new_n37 new_n39 new_n40
+01 1
+.names new_n25 new_n37 new_n41
+00 1
+.names x[5] new_n36 new_n42
+01 1
+.names new_n41 new_n42 new_n43
+00 1
+.names x[2] x[4] new_n44
+11 1
+.names new_n43 new_n44 new_n45
+00 1
+.names x[2] x[4] new_n46
+00 1
+.names new_n45 new_n46 new_n47
+00 1
+.names new_n40 new_n47 new_n48
+01 1
+.names new_n40 new_n47 new_n49
+10 1
+.names x[3] new_n49 new_n50
+10 1
+.names new_n48 new_n50 new_n51
+00 1
+.names new_n34 new_n51 new_n52
+00 1
+.names new_n34 new_n51 new_n53
+11 1
+.names x[0] new_n53 new_n54
+10 1
+.names new_n52 new_n54 new_n55
+00 1
+.names new_n32 new_n55 new_n56
+00 1
+.names new_n32 new_n55 new_n57
+11 1
+.names x[1] new_n57 new_n58
+10 1
+.names new_n56 new_n58 maj
+00 0
+.end

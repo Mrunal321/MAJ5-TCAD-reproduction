@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from statistics import geometric_mean, mean
 
-from workflow import METHODS, PRIMARY, csvwrite, read_csv
+from .workflow import METHODS, PRIMARY, csvwrite, read_csv
 
 
 def group(rows, fields):

@@ -1,4 +1,4 @@
-"""Rebuild the submitted tables and audit their source measurements."""
+"""Render the supplementary tables and check their inputs."""
 
 import csv
 import os

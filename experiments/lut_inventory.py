@@ -2,7 +2,7 @@
 import collections
 import csv
 import re
-from workflow import circuit, equivalence
+from .workflow import circuit, equivalence
 
 
 def pins(s):
@@ -80,7 +80,7 @@ def analyze_inventory(n, m, directory, metrics, physical_count):
                     source=str(d / "cells.tsv"),
                 )
             )
-    # Registered combinational cone; its independent serialization is checked against frozen RTL-lowered input.
+    # Check the extracted cone against the frozen RTL-lowered network.
     inputs = {}
     for c in cells:
         if re.fullmatch(r"input_q_reg\[\d+\]", c["cell"]):
@@ -126,7 +126,7 @@ def analyze_inventory(n, m, directory, metrics, physical_count):
     physical = int(re.search(r"\|\s*(?:Slice|CLB) LUTs\*?\s*\|\s*(\d+)", util)[1])
     assert physical == len(groups) == physical_count
     assert len(luts) == int(metrics["lut_cells"])
-    # PI support and exact small-cone truth values (not inferred from instance names).
+    # Compute input support from connectivity and truth tables.
     pi = {net: i for i, net in inputs.items()}
     memo = {}
     active = set()

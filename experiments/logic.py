@@ -4,10 +4,10 @@ import re
 from itertools import product
 from urllib.request import urlopen
 
-from countergraph import verify_countergraph
-from majority_bdd import prove_majority
+from .countergraph import verify_countergraph
+from .majority_bdd import prove_majority
 
-from workflow import (
+from .workflow import (
     METHODS,
     PRIMARY,
     REPO,

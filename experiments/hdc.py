@@ -4,8 +4,8 @@ import random
 import re
 from itertools import product
 
-from fpga import vivado_batch
-from workflow import (
+from .fpga import vivado_batch
+from .workflow import (
     ARTIX,
     PRIMARY,
     REPO,
@@ -198,7 +198,7 @@ def simulate(c, case, stim):
     run(cmd, d, "xelab", 900)
     script = ["run all"]
     for phase in PHASES:
-        # Routed netlist is flat: log mapped wires, not BRAM model internals.
+        # Record activity on mapped nets at the DUT level.
         script += [
             f"open_saif {{{d}/{phase}.saif}}",
             "log_saif [get_objects /power_tb/dut/*]",
@@ -224,8 +224,7 @@ def simulate(c, case, stim):
         sf = d / (phase + ".saif")
         assert sf.stat().st_size > 1000
 
-        # XSIM adds a Verilog escaped-identifier wrapper to flattened net names.
-        # Remove only that wrapper; preserve interior SAIF escaping and all times.
+        # Strip XSim identifier wrappers while preserving SAIF escapes.
         def name_only(match):
             name = match[2]
             if name.startswith("\\\\"):
@@ -326,7 +325,6 @@ def power_reports(c, case, d, phases):
             else c[1] // c[2] + 3
         )
         assert abs(r["service_time_ns"] - expected_cycles * PERIOD) < 0.01
-        # Precise annotation coverage is read from log/reports by the audit step.
         r["annotation_report"] = str(d / f"{p}_unmatched.rpt")
         dumps = dict(phases[i])
         dumps.update(r)

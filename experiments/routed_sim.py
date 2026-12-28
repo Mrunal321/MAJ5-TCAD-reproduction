@@ -2,7 +2,7 @@
 
 import random
 import re
-from workflow import run
+from .workflow import run
 
 
 def vectors(n, path):
@@ -26,9 +26,7 @@ def routed_simulation(n, directory, vector_path, vendor_models):
     v = vector_path
     VDIR = vendor_models
     tb = d / "routed_functional_tb.v"
-    # Icarus does not implement the $setuphold delayed signals selected by
-    # XIL_TIMING. Select the vendor primitives' FUNCTIONAL branch instead.
-    # The original routed netlist remains intact; no cell/connection is edited.
+    # Select functional UNISIM models because Icarus lacks delayed $setuphold signals.
     functional = d / "routed_for_functional_sim.v"
     functional.write_text(
         net.read_text().replace(

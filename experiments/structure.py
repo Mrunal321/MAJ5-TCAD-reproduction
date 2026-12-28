@@ -5,7 +5,7 @@ import json
 import re
 from collections import Counter, defaultdict
 
-from workflow import (
+from .workflow import (
     LARGE_WIDTHS,
     PRIMARY,
     REPO,

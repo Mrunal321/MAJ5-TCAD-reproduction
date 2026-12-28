@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run only the experiments used in the MAJ5 paper and supplement."""
+"""Run the experiments for the MAJ5 paper and supplement."""
 
 import argparse
 import os
@@ -7,13 +7,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-from aggregate import derive_plot_data
-from countergraph import check_author_counts
-from fpga import run_artix, run_clock, run_ecp5, run_large_routes, run_ultrascale
-from hdc import run_hdc
-from logic import run_abc, run_asic, run_mig
-from structure import run_structure
-from workflow import LARGE_WIDTHS, REPO, ROUTE_WIDTHS, WIDTHS, validate_inputs
+from experiments.aggregate import derive_plot_data
+from experiments.countergraph import check_author_counts
+from experiments.fpga import run_artix, run_clock, run_ecp5, run_large_routes, run_ultrascale
+from experiments.hdc import run_hdc
+from experiments.logic import run_abc, run_asic, run_mig
+from experiments.structure import run_structure
+from experiments.workflow import LARGE_WIDTHS, REPO, ROUTE_WIDTHS, WIDTHS, validate_inputs
 
 EXPERIMENTS = (
     "structure",

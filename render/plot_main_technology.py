@@ -1,4 +1,4 @@
-"""Regenerate Fig. 4 of the MAJ5 manuscript export ending in (14).pdf."""
+"""Render the technology comparison in Fig. 4."""
 
 import csv
 import os

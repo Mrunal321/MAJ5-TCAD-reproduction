@@ -52,7 +52,7 @@ write_checkpoint -force [file join $out routed.dcp]
 write_verilog -force -mode funcsim [file join $out routed_funcsim.v]
 write_verilog -force -mode timesim [file join $out routed_timesim.v]
 write_sdf -force [file join $out routed.sdf]
-# Vectorless reference; activity-annotated estimates are a separate step.
+# Save the vectorless power estimate.
 report_power -file [file join $out power_vectorless.rpt]
 report_power -format xml -file [file join $out power_vectorless.xml]
 exit

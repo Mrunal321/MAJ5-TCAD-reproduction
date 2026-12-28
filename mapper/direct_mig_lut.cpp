@@ -257,8 +257,7 @@ int main( int argc, char** argv )
   }
 
 
-  // Same archived MIG construction/optimization above. Annotate its topology
-  // directly; no AIG conversion or resynthesis is inserted before LUT mapping.
+  // Map LUT cuts directly on the optimized MIG.
   if ( opt.lut_dir.has_value() ) {
     std::filesystem::create_directories(*opt.lut_dir);
     for (auto K : {6u,3u,4u,5u,7u,8u}) {

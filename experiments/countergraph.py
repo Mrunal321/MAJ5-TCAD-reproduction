@@ -3,8 +3,8 @@
 import itertools
 import json
 from collections import Counter
-from majority_bdd import prove_majority
-from workflow import circuit, equivalence, read_csv, sha
+from .majority_bdd import prove_majority
+from .workflow import circuit, equivalence, read_csv, sha
 
 
 class Net:
@@ -15,7 +15,7 @@ class Net:
         self.metadata = {}
 
     def gate(self, terms):
-        # Each term is a list of (signal,required value). Empty disjunction is 0.
+        # Each term is a list of (signal, required value). Empty disjunction is 0.
         y = f"g{len(self.nodes)}"
         self.nodes.append({"name": y, "terms": terms})
         return y
@@ -83,7 +83,6 @@ class Net:
         (d / "source.v").write_text("\n".join(rtl) + "\n")
 
     def prove_weighted_schedule(self, blif):
-        # Parse the emitted functions and check each local truth table and FIFO transfer.
         tables = []
         for line in blif.read_text().splitlines():
             if line.startswith(".names "):
@@ -94,8 +93,7 @@ class Net:
         assert len(tables) == len(self.nodes) + 3
         assert tables[-1] == ("maj", [self.out], ["1 1"])
         if self.metadata.get("counters"):
-            # Complete compositional arithmetic proof of the actual emitted counter SOPs,
-            # including a serialized FIFO/weight audit of every consumed and emitted slot.
+            # Check the weight of every input and output slot.
             tab = {y: (ins, cubes) for y, ins, cubes in tables}
             md = self.metadata
             c = md["max_counter_inputs"]

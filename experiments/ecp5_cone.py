@@ -1,7 +1,7 @@
 """Serialize the routed ECP5 cone for ABC equivalence checking."""
 
 import json
-from workflow import circuit, equivalence
+from .workflow import circuit, equivalence
 
 
 def routed_cec(n, m, d):

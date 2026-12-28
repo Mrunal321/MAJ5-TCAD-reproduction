@@ -12,7 +12,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]
 PRIMARY = ("HW_TH", "FB", "MAJ5")
 METHODS = PRIMARY + ("CG2025_k5", "CG2025_k9", "Selection4OE", "BDD_general")
 WIDTHS = tuple(range(5, 62, 2))

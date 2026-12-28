@@ -3,10 +3,10 @@
 import json
 from itertools import product
 
-from ecp5_cone import routed_cec
-from lut_inventory import analyze_inventory
-from routed_sim import routed_simulation, vectors
-from workflow import (
+from .ecp5_cone import routed_cec
+from .lut_inventory import analyze_inventory
+from .routed_sim import routed_simulation, vectors
+from .workflow import (
     ARTIX,
     METHODS,
     PRIMARY,

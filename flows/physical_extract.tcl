@@ -1,4 +1,4 @@
-# Read-only checkpoint extraction. Does not modify mapping or placement.
+# Extract cell placement and connectivity from a checkpoint.
 set tasks [lindex $argv 0]
 set_param general.maxThreads 1
 proc clean {x} {return [string map {"\t" " " "\n" " "} $x]}
